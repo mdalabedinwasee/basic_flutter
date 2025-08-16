@@ -31,62 +31,158 @@ class Home extends StatelessWidget {
         ),
         backgroundColor: Colors.white70,
       ),
-      body: Center(
-        // child: Icon(
-        //   Icons.accessibility,
-        //   size: 72,
-        //   color: Colors.black,
-        // ),
+// body: Column(
+//   mainAxisSize: MainAxisSize.max,
+//   mainAxisAlignment: MainAxisAlignment.start,
+//   crossAxisAlignment: CrossAxisAlignment.start,
+//   children: [
+//     Text('Hello World'),
+//     Text('How are You?'),
+//     Text('Where are you going'),
+//     ElevatedButton(
+//         onPressed: (){
+//           print('clicked!');
+//         },
+//         child: Text('Answer the question'))
+//   ],
+// )
 
-        // child: Image.network('https://unsplash.com/photos/black-porsche-911-parked-on-street-during-daytime-4-MxVqPiPk0'),
+// body: SingleChildScrollView(
+//   scrollDirection: Axis.horizontal,
+//   child: Row(
+//     crossAxisAlignment: CrossAxisAlignment.center,
+//     mainAxisAlignment: MainAxisAlignment.start,
+//     mainAxisSize: MainAxisSize.max,
+//     children: [
+//       Text('Hello World. ',
+//         style: TextStyle(
+//             fontSize: 20)
+//       ),
+//       Text('How are You? ',
+//         style: TextStyle(
+//             fontSize: 20)
+//       ),
+//       Text('Where are you going? ',
+//         style: TextStyle(
+//             fontSize: 20)
+//       ),
+//       Text('How can I help you? ',
+//         style: TextStyle(
+//             fontSize: 20)
+//       ),
+//       Text('What is your name?',
+//         style: TextStyle(
+//             fontSize: 20)
+//       )
+//     ],
+//   ),
+// ),
 
-        // child: Image.asset('assets/images/face_panda.jpg',
-        //   height: 250,
-        //   width: 250,
-        //   fit: BoxFit.cover,
-        // )
 
-        // child: ElevatedButton(
-        //   onPressed: (){
-        //     print('Button Pressed');
-        //   },
-        //   child: Text('Click'),
-        // ),
-
-        // child: IconButton(
-        //   onPressed: (){
-        //     print('Button Pressed');
-        //   },
-        //   icon: Icon(Icons.add),
-        // )
-
-        // child: TextButton(
-        //   onPressed: (){
-        //     print('Button Pressed');
-        //   },
-        //   child: Text('Click'),
-        // )
-
-        // child: GestureDetector(
-        //   onTap: (){
-        //     print('Single Tap');
-        //   },
-        //   onDoubleTap: (){
-        //     print('Double Tap');
-        //   },
-        //   child: Text('Normal text button')
-        // )
-
-        // child: InkWell(
-        //     onTap: (){
-        //       print('Single Tap');
-        //     },
-        //     onDoubleTap: (){
-        //       print('Double Tap');
-        //     },
-        //     child: Text('Normal text button')
-        // )
-      ),
+    body: SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Row(
+    children: [
+    Column(
+    children: [
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    ],
+    ),
+    Column(
+    children: [
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    ],
+    ),
+    Column(
+    children: [
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    ],
+    ),
+    Column(
+    children: [
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    Text('How are You? ',
+    style: TextStyle(
+    fontSize: 20)
+    ),
+    ],
+    )
+    ],
+    ),
+    ),
     );
+    }
   }
-}
+
