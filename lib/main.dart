@@ -1,4 +1,7 @@
+// Current SDK version: 3.22.1
 import 'package:flutter/material.dart';
+
+// TextField, Theme
 
 void main() {
   runApp(IntroApp());
@@ -10,8 +13,110 @@ class IntroApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: true,
       home: Home(),
+      title: 'Intro app',
+      theme: ThemeData(
+          brightness: Brightness.light,
+          appBarTheme: AppBarTheme(
+              backgroundColor: Colors.pink,
+              titleTextStyle: TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2
+              )
+          ),
+          textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                  foregroundColor: Colors.pink,
+                  textStyle: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700
+                  )
+              )
+          ),
+          inputDecorationTheme: InputDecorationTheme(
+            border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(
+                    color: Colors.green,
+                    width: 2
+                )
+            ),
+            disabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(
+                    color: Colors.green,
+                    width: 2
+                )
+            ),
+            focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(
+                    color: Colors.blueAccent,
+                    width: 2
+                )
+            ),
+            labelStyle: TextStyle(
+                fontSize: 16
+            ),
+            hintStyle: TextStyle(
+                color: Colors.purple.shade200
+            ),
+          )
+      ),
+      darkTheme: ThemeData(
+          brightness: Brightness.dark,
+          appBarTheme: AppBarTheme(
+              backgroundColor: Colors.green,
+              titleTextStyle: TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2
+              )
+          ),
+          textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                  foregroundColor: Colors.green,
+                  textStyle: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700
+                  )
+              )
+          ),
+          inputDecorationTheme: InputDecorationTheme(
+            border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(
+                    color: Colors.green,
+                    width: 2
+                )
+            ),
+            disabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(
+                    color: Colors.green,
+                    width: 2
+                )
+            ),
+            focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(
+                    color: Colors.blueAccent,
+                    width: 2
+                )
+            ),
+            labelStyle: TextStyle(
+                fontSize: 16
+            ),
+            hintStyle: TextStyle(
+                color: Colors.purple.shade200
+            ),
+          )
+      ),
+      themeMode: ThemeMode.system,
     );
   }
 }
@@ -24,153 +129,119 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  List<String> friendList = [
-    'wasee',
-    'siam',
-    'shihab',
-    'sayem',
-    'sifat',
-    'rabby',
-    'shibloo'
-  ];
+  TextEditingController _descriptionTEController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Home'),
+        // backgroundColor: Colors.blue,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              TextField(
+                enabled: true,
+                decoration: InputDecoration(
+                  label: Text('Name'),
+                  labelStyle: TextStyle(
+                      fontSize: 16
+                  ),
+                  hintText: 'Enter your name',
+                  hintStyle: TextStyle(
+                      color: Colors.green.shade200
+                  ),
+                  icon: Icon(Icons.add),
+                  prefixIcon: Icon(Icons.search),
+                  suffixIcon: TextButton(
+                    child: Text('Search'),
+                    onPressed: () {},
+                  ),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: BorderSide(
+                          color: Colors.green,
+                          width: 2
+                      )
+                  ),
+                  disabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: BorderSide(
+                          color: Colors.green,
+                          width: 2
+                      )
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: BorderSide(
+                          color: Colors.blueAccent,
+                          width: 2
+                      )
+                  ),
+                ),
+              ),
+              SizedBox(height: 16),
+              TextField(
+                controller: _descriptionTEController,
+                enabled: true,
+                maxLines: 5,
+                maxLength: 200,
+                onTap: () {
+                  print('Tapped on textfield');
+                },
+                onChanged: (String value) {
+                  print(value);
+                },
+                decoration: InputDecoration(
+                  label: Text('Description'),
+                  labelStyle: TextStyle(
+                      fontSize: 16
+                  ),
+                  hintText: 'Enter your description',
+                ),
+              ),
+              SizedBox(height: 16),
+              TextField(
+                enabled: true,
+                onChanged: (String value) {
+                  print(value);
+                },
+                obscureText: true,
+                controller: TextEditingController(),
+                decoration: InputDecoration(
+                  label: Text('Password'),
+                  labelStyle: TextStyle(
+                      fontSize: 16
+                  ),
+                  hintText: 'Enter your password',
+                ),
+              ),
+              SizedBox(height: 16),
+              TextField(),
+              TextButton(onPressed: () {
+                // _descriptionTEController.text = 'clear';
+                _descriptionTEController.clear();
+              }, child: Text('Clear description'))
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text(' Home',
-            style: TextStyle(fontSize: 35, fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              width: 100,
-              height: 100,
-              // color: Colors.green,
-              // padding: EdgeInsets.all(8),
-              // padding: EdgeInsets.symmetric(
-              //   vertical: 8,
-              //   horizontal: 4
-              // ),
-              padding: EdgeInsets.only(bottom: 8),
-              margin: EdgeInsets.all(16),
-              alignment: Alignment.bottomRight,
-              decoration: BoxDecoration(
-                  color: Colors.cyanAccent,
-                  border: Border.all(color: Colors.cyan, width: 4),
-                  // borderRadius: BorderRadius.circular(16)
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(16),
-                      bottomRight: Radius.circular(16)),
-                  shape: BoxShape.rectangle,
-                  image: DecorationImage(
-                      image: AssetImage('assets/images/face_panda.jpg'),
-                      fit: BoxFit.cover,
-                      opacity: 0.4),
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: Colors.red.withOpacity(0.5),
-                      spreadRadius: 3,
-                      blurRadius: 8,
-                      offset: Offset(0, 3),
-                    ),
-                    BoxShadow(
-                      color: Colors.green.withOpacity(0.2),
-                      spreadRadius: 3,
-                      blurRadius: 8,
-                      offset: Offset(0, 6),
-                    ),
-                  ]),
-              child: Text('Messi'),
-            ),
-            Container(
-              width: 100,
-              height: 100,
-              color: Colors.green,
-              padding: EdgeInsets.all(16),
-              margin: EdgeInsets.all(8),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                showDialog(
-                    context: context,
-                    barrierDismissible: false,
-                    barrierColor: Colors.black54,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: Text('Product details'),
-                        content: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Name: Laptop'),
-                            Text('Brand: Acer'),
-                            Text('Model: Acpire 7'),
-                            Text('Processor: RYZEN 5 5000 Series'),
-                            Text("Price: 86'000 Taka"),
-                          ],
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () {},
-                            child: Text('Buy Now'),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
-                            child: Text('Cancel'),
-                          )
-                        ],
-                      );
-                    });
-              },
-              child: Text('Details'),
-            ),
-            SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () {
-                showModalBottomSheet(
-                  backgroundColor: Colors.greenAccent,
-                  context: context,
-                  barrierColor: Colors.black54,
-                  enableDrag: false,
-                  isDismissible: false,
-                  builder: (context) {
-                    return SizedBox(
-                      height: 600,
-                      width: double.infinity,
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.all(16.0),
-                            child: Text('Product details'),
-                          ),
-                          Divider(),
-                          Column(
-                            children: [
-                              Text('Name: Laptop'),
-                              Text('Brand: Acer'),
-                              Text('Model: Acpire 7'),
-                              Text('Processor: RYZEN 5 5000 Series'),
-                              Text("Price: 86'000 Taka"),
-                            ],
-                          )
-                        ],
-                      ),
-                    );
-                  },
-                );
-              },
-              child: Text('Product details'),
-            )
-          ],
-        ),
+        title: Text('Settings'),
       ),
     );
   }
